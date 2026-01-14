@@ -8,6 +8,7 @@ document.getElementById("myForm").addEventListener("submit", function(e) {
     const anim = document.getElementById("loader");
     const msg = document.getElementById("msg");
     const msg2 = document.getElementById("msg-2");
+    const forbiddenPattern = /[,!\/123456789"]/;
 
     
     console.log(age);
@@ -19,10 +20,9 @@ document.getElementById("myForm").addEventListener("submit", function(e) {
            error.style.display = 'none';
         }, 3000);
     }
-    else if(!isNaN(fname) || !isNaN(lname)){
+    else if(forbiddenPattern.test(fname) || forbiddenPattern.test(lname)){
         console.log('fuck');
-        error.textContent = "Entered number instead of name"
-        error.video
+        error.textContent = "Forbidden Character"
         error.style.display = 'block';
         setTimeout(() => {
            error.textContent = ""
